@@ -19,6 +19,7 @@ export function Contact() {
             <li><a href={"mailto:" + profile.socials.email}>{profile.socials.email}</a></li>
             <li><a href={profile.socials.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a href={profile.socials.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="/media/Khalil_Ammar_CV.pdf" target="_blank" rel="noopener noreferrer">CV (PDF)</a></li>
           </ul>
         </div>
         <div data-r>

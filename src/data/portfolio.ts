@@ -310,6 +310,7 @@ export const record: RecordEntry[] = [
   { rank: "1", sup: "st", label: "1st", title: "Cybersphere Congress Advanced CTF", text: "Securinets INSAT, April 2026, with AI use restricted. Prizes: two .xyz domains, an INE premium voucher, a Root-Me career path and Root-Me gift cards." },
   { rank: "1", sup: "st", label: "1st", title: "CyberCamp Bootcamp & Competition", text: "Mobile penetration testing track." },
   { rank: "7", small: "Top", label: "Top 7", title: "Securinets International Finals", text: "Worldwide." },
+  { rank: "Final", small: "Qualified", label: "Finalist", title: "Zodiac CTF Finals", text: "Qualified for the on-site finals in India." },
   { rank: "2", sup: "nd", label: "2nd", title: "DarkNets CTF 3.0", text: "Played mostly reverse engineering, plus web, pwn and crypto." },
   { rank: "4", small: "Top", label: "Top 4", title: "Securinets CTF Qualifiers", text: "Africa." },
   { rank: "5", sup: "th", label: "5th", title: "CSAW Dubai Qualifiers", text: "Qualifying round." },
@@ -325,6 +326,7 @@ export const recordPhotos = [
 ];
 
 export const credentials = [
+  { name: "eLearnSecurity Mobile Application Penetration Tester (eMAPT)", issuer: "INE Security", logo: "/media/site/logo-ine.svg", width: 160, height: 90 },
   { name: "Certified Red Team Operations Management (CRTOM)", issuer: "Red Team Leaders", logo: "/media/site/logo-rtl.webp", width: 316, height: 100 },
   { name: "Certified Phishing Prevention Specialist (CPPS)", issuer: "Hack & Fix", logo: "/media/site/logo-hackfix.webp", width: 160, height: 160 },
   { name: "Jr Penetration Tester path, completed", issuer: "TryHackMe", logo: "/media/site/logo-thm.webp", width: 320, height: 180 },
