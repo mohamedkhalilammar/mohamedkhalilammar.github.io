@@ -1,0 +1,11 @@
+/* Path: the lit portrait beside the heading and intro; the graph below keeps its rules in globals.css. */
+.path-top{display:grid;grid-template-columns:minmax(0,1fr) min(38vw,480px);grid-template-rows:auto 1fr;column-gap:clamp(16px,2vw,32px);margin-bottom:clamp(20px,3vw,36px)}
+.path-top .say-text{margin-bottom:0}
+.path-me{position:relative;grid-column:2;grid-row:1 / span 2;align-self:end;aspect-ratio:1000 / 1045;width:min(43vw,560px);justify-self:center;margin-top:-90px}
+.path-me img,.path-me canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
+.path-me.live img{visibility:hidden}
+
+@media (max-width:900px){
+  .path-top{display:block}
+  .path-me{width:min(100vw,480px);margin:-28px auto -12px;left:0}
+}

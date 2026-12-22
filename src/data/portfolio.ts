@@ -281,6 +281,12 @@ export const heroIntro =
 export const pathIntro =
   "I study networks and telecommunications at INSAT, in Tunis. At Securinets INSAT I'm on the technical team and work as an instructor, helping first-year students who are just getting into cybersecurity through workshops and challenges. I play CTFs with MOJO-JOJO as fadigaa.";
 
+/** Layers from scripts/make-portrait.py. `still` is the shader's resting frame, saved from the browser. */
+export const portrait = {
+  still: "/media/site/portrait/still.webp", photo: "/media/site/portrait/photo.webp", maps: "/media/site/portrait/maps.webp",
+  alt: "Khalil in a black Securinets hoodie, arms crossed, in front of a brick wall", width: 1000, height: 1045,
+};
+
 export type PathRole = { title: string; text: string; link?: { href: string; label: string } };
 export type PathNode = { name: string; kind: string; logo: string; round?: boolean; edge: "f" | "j" | "t"; roles: PathRole[] };
 

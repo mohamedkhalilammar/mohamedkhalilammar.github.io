@@ -2,14 +2,19 @@ import Link from "next/link";
 import { interests, pathIntro, pathNodes } from "@/data/portfolio";
 import { frameLabel } from "@/lib/trace";
 import { Glyph } from "@/components/site/glyph";
+import { Portrait } from "@/components/site/portrait";
 import { SectionHead } from "@/components/site/section-head";
+import "@/app/path.css";
 
 /** Path: a plain statement, then an IDA-style graph from Khalil to the three places he works through. */
 export function PathGraph() {
   return (
     <section className="region" id="path" aria-labelledby="path-h">
-      <SectionHead region="path" id="path-h" title="Path" />
-      <div className="say-text rv"><p data-r>{pathIntro}</p></div>
+      <div className="path-top">
+        <SectionHead region="path" id="path-h" title="Path" />
+        <Portrait />
+        <div className="say-text rv"><p data-r>{pathIntro}</p></div>
+      </div>
       <div className="graph rv">
         <div className="gtop">
           <div className="gn root" data-r>
