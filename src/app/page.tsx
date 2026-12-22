@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { Hero } from "@/components/site/hero";
 import { PathGraph } from "@/components/site/path-graph";
 import { RecordList } from "@/components/site/record-list";
+import { Bounty } from "@/components/site/bounty";
 import { SectionHead } from "@/components/site/section-head";
 import { WorkList } from "@/components/site/work-list";
 import { WritingDeck, type DeckCard } from "@/components/site/writing-deck";
@@ -34,6 +35,7 @@ export default function Home() {
         <Hero />
         <PathGraph />
         <RecordList />
+        <Bounty postIds={new Set(posts.map((p) => p.id))} />
         <section className="region" id="work" aria-labelledby="work-h">
           <SectionHead region="work" id="work-h" title="Work" lede={`${NUMBER_WORDS[work.length] ?? work.length} projects. Pick one to open it.`} />
           <div className="rv"><WorkList projects={work} /></div>
@@ -43,7 +45,6 @@ export default function Home() {
           <div className="rv">
             <WritingDeck cards={cards} total={posts.length} groups={POST_GROUPS.map((g) => ({ name: g, count: counts[g] }))} />
           </div>
-          <p className="note">Bug bounty disclosures will live here too. None are published yet, and when they are, the affected company stays <span className="redact" aria-label="redacted">XXXXXXXXXX</span>.</p>
         </section>
         <Contact />
       </main>

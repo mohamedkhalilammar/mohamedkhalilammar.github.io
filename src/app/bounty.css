@@ -1,0 +1,48 @@
+/* Bounty: the four-caller test beside what the work covers. */
+.bn{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(36px,5vw,72px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.bn h3{margin:0;font:var(--t-w) 20px/1.25 var(--f-body);letter-spacing:var(--t-ls);color:var(--ink)}
+.bn-lede{margin:8px 0 24px;max-width:54ch;font-size:16px;color:var(--body)}
+.bn-areas{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.bn-areas p,.bn-read p{margin:6px 0 0;font-size:15.5px;line-height:1.55;color:var(--body)}
+.bn-read{margin-top:36px;padding-top:28px;border-top:1px solid var(--line-2)}
+.bn-read ul{list-style:none;margin:10px 0 18px;padding:0;display:grid;gap:2px}
+.bn-read li a{display:inline-flex;align-items:center;min-height:36px;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line-2)}
+.bn-read li a:hover{text-decoration-color:var(--accent)}
+
+.fc{background:var(--surface);border-radius:var(--radius);padding:clamp(18px,2.4vw,28px)}
+.fc-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+.fc-req{margin:0;font-size:14px;color:var(--ink)}
+.fc-sw{display:flex;flex-wrap:wrap;gap:4px 20px}
+.fc-sw button{appearance:none;background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:500 14.5px/1 var(--f-body);color:var(--dim);transition:color .2s var(--ease)}
+.fc-sw button i{position:relative;width:34px;height:20px;border-radius:999px;background:var(--line-2);transition:background .25s var(--ease)}
+.fc-sw button i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--dim);transition:transform .25s var(--ease),background .25s var(--ease)}
+.fc-sw button[aria-checked="true"]{color:var(--ink)}
+.fc-sw button[aria-checked="true"] i{background:var(--accent)}
+.fc-sw button[aria-checked="true"] i::after{transform:translateX(14px);background:var(--on-accent)}
+.fc-rows{list-style:none;margin:18px 0 0;padding:0}
+.fc-rows li{display:grid;grid-template-columns:138px minmax(0,1fr) 40px;gap:18px;align-items:center;height:56px}
+.fc-who{font-size:15.5px;color:var(--body)}
+.fc-code{font-size:15px;text-align:right;color:var(--dim);transition:color .3s var(--ease)}
+.fc-lane{--s:40%;--o:72%;position:relative;display:block;height:100%}
+.fc-beam{position:absolute;left:0;top:50%;height:16px;margin-top:-8px;width:100%;border-radius:0 8px 8px 0;clip-path:inset(0 calc(100% - var(--to,100%)) 0 0);transition:clip-path .7s var(--ease),opacity .4s;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--body) 30%,transparent) 30%,color-mix(in srgb,var(--body) 42%,transparent));-webkit-mask-image:linear-gradient(180deg,transparent,#000 45% 55%,transparent);mask-image:linear-gradient(180deg,transparent,#000 45% 55%,transparent)}
+[data-stop="session"] .fc-beam{--to:var(--s);opacity:.55}
+[data-stop="owner"] .fc-beam{--to:var(--o);opacity:.7}
+[data-leak] .fc-beam{height:26px;margin-top:-13px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 55%,transparent) 30%,var(--accent))}
+[data-leak] .fc-code,[data-leak] .fc-who{color:var(--accent)}
+[data-stop="through"]:not([data-leak]) .fc-code{color:var(--ink)}
+.fc-gate{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--line);transition:background .3s var(--ease),transform .5s var(--ease)}
+.fc-gate.s{left:var(--s)}
+.fc-gate.o{left:var(--o)}
+.fc-gate:not([data-on]){transform:scaleY(.12)}
+.fc-gate[data-on]{background:var(--dim)}
+.fc-verdict{margin:20px 0 0;min-height:3.1em;max-width:58ch;font-size:16.5px;line-height:1.5;color:var(--ink)}
+.fc-note{margin:6px 0 0;font-size:13.5px;color:var(--dim)}
+
+@media (max-width:900px){.bn{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){
+  .fc-rows li{grid-template-columns:118px minmax(0,1fr) 32px;gap:12px}
+  .fc-who{font-size:14.5px}
+  .fc-verdict{min-height:4.6em}
+}
+@media (prefers-reduced-motion:reduce){.fc-beam,.fc-gate{transition:none}}
+.still .fc-beam,.still .fc-gate{transition:none}

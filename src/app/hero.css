@@ -1,0 +1,58 @@
+/* Home hero: full-bleed photos, the depth canvas above them, name and intro bottom left. */
+.hero{position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(640px,min(1000px,100svh));margin-top:calc(-1 * var(--barh));padding-block:calc(var(--barh) + 40px) 56px}
+.hero-copy{position:relative;z-index:1;max-width:min(780px,60%)}
+/* solid ground behind everything: the page's own background does not draw under the hero */
+.hero::before{content:"";position:absolute;top:0;bottom:-90px;pointer-events:none;left:calc((100% - 100vw) / 2);right:calc((100% - 100vw) / 2);background:linear-gradient(0deg,transparent,var(--ground) 90px)}
+
+.hero-bg{position:absolute;top:0;bottom:0;left:calc((100% - 100vw) / 2);right:calc((100% - 100vw) / 2);z-index:0;overflow:hidden;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+/* scale() is ZOOM in hero-depth.ts and the filter is grade() in its shader: change them together */
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.045);transition:opacity 1.2s var(--ease);filter:saturate(1.06) brightness(var(--light,1)) contrast(1.05)}
+.hero-bg img.on{opacity:1}
+.hero-bg.flat img.on{animation:drift 9s linear both}
+.hero-bg.live img{transition:none}
+.hero-gl{position:absolute;inset:0;opacity:0;transition:opacity .5s linear}
+.hero-gl canvas{display:block;width:100%;height:100%}
+.hero-bg.live .hero-gl{opacity:1}
+/* soft light around the pointer (--mx/--my come from ambient.tsx) */
+.hero-bg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle 380px at var(--mx,64%) var(--my,36%),transparent 0,rgba(13,11,10,.05) 40%,rgba(13,11,10,.2) 100%)}
+/* shade under the bar, a pool behind the name and intro, and the fade into the page */
+.hero-bg::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(180deg,color-mix(in srgb,var(--ground) 42%,transparent) 0,transparent 16%),
+  radial-gradient(ellipse 61% 60% at 20% 86%,color-mix(in srgb,var(--ground) 76%,transparent) 0,color-mix(in srgb,var(--ground) 63%,transparent) 58%,color-mix(in srgb,var(--ground) 26%,transparent) 82%,transparent 100%),
+  radial-gradient(ellipse 26% 26% at 82% 89%,color-mix(in srgb,var(--ground) 72%,transparent) 0,color-mix(in srgb,var(--ground) 52%,transparent) 50%,transparent 100%),
+  linear-gradient(0deg,color-mix(in srgb,var(--ground) 72%,transparent) 0,color-mix(in srgb,var(--ground) 46%,transparent) 16%,transparent 38%)}
+@keyframes drift{from{transform:scale(1.045)}to{transform:none}}
+
+.hero-foot{position:absolute;right:0;bottom:56px;z-index:2;width:280px}
+.hero-sw{display:flex}
+.hero-sw button{appearance:none;background:none;border:0;cursor:pointer;position:relative;flex:1;min-height:44px;padding:12px 8px 0 0;text-align:left;color:var(--dim);font:500 12px/1.3 var(--f-mono)}
+.hero-sw button::before,.hero-sw button i{content:"";position:absolute;top:0;left:0;right:8px;height:2px;background:color-mix(in srgb,var(--ink) 24%,transparent)}
+.hero-sw button i{background:var(--accent);transform:scaleX(0);transform-origin:left}
+.hero-sw button:hover,.hero-sw button[aria-pressed="true"]{color:var(--ink)}
+.hero-sw button[aria-pressed="true"] i{animation:fill 7s linear forwards}
+.photos-paused .hero-sw button[aria-pressed="true"] i{animation:none;transform:scaleX(1)}
+@keyframes fill{to{transform:scaleX(1)}}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-bg{animation:wipe 1.5s var(--ease) both .05s}
+  .hero-foot{animation:fadeup .9s var(--ease) both 1.05s}
+}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){
+  .hero-bg img{transition:none}
+  .hero-bg.flat img.on,.hero-sw button[aria-pressed="true"] i{animation:none}
+  .hero-sw button[aria-pressed="true"] i{transform:scaleX(1)}
+}
+
+@media (max-width:900px){
+  .hero{padding-block:0 32px}
+  .hero-bg{left:calc(-1 * var(--pl));right:calc(-1 * var(--pr));bottom:auto;height:470px;-webkit-mask-image:linear-gradient(#000 66%,transparent);mask-image:linear-gradient(#000 66%,transparent)}
+  .hero-bg::after{background:
+    linear-gradient(180deg,color-mix(in srgb,var(--ground) 92%,transparent) 0,color-mix(in srgb,var(--ground) 84%,transparent) 10%,transparent 20%),
+    linear-gradient(0deg,color-mix(in srgb,var(--ground) 84%,transparent) 0,color-mix(in srgb,var(--ground) 74%,transparent) 18%,color-mix(in srgb,var(--ground) 40%,transparent) 34%,transparent 54%)}
+  .hero-copy{max-width:100%;padding-top:310px}
+  .hero-foot{position:relative;right:auto;bottom:auto;width:auto;max-width:320px;margin-top:32px}
+}
+
+.hero .aka{color:var(--body)}
+.hero .role{text-wrap:pretty}

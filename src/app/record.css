@@ -1,0 +1,38 @@
+/* Record: the finals scene, CyberMaze mirrored, then the older results (list rules stay in globals.css). */
+.fin{--edge:max(clamp(16px,4vw,56px),calc((100vw - 1200px) / 2));position:relative;isolation:isolate;display:grid;align-items:end;min-height:min(820px,92svh);margin-inline:calc((100% - 100vw) / 2);padding:0 var(--edge)}
+.fin-photo{position:absolute;inset:0 0 0 38%;z-index:-1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 16%,#000 62%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(180deg,transparent 0,#000 16%,#000 62%,transparent 100%);mask-composite:intersect}
+.fin-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.fin-medal{position:absolute;top:0;bottom:0;left:calc(var(--edge) + min(22.5vw,292px));width:min(30vw,400px);z-index:1}
+.fin-copy{position:relative;z-index:2;max-width:400px;padding-block:120px 40px;pointer-events:none}
+.fin-copy a{pointer-events:auto}
+.fin-rank{margin:0;font:700 clamp(84px,9vw,136px)/.82 var(--f-display);letter-spacing:-.05em;color:var(--ink)}
+.fin-rank sup{font-size:.36em;letter-spacing:-.02em;vertical-align:baseline;position:relative;top:-1.12em;margin-left:.06em;color:var(--accent)}
+.fin h3{margin:22px 0 0;font:700 clamp(24px,2.3vw,32px)/1.12 var(--f-display);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.fin-when{margin:8px 0 0;font-size:15px;color:var(--accent)}
+.fin-text{margin:16px 0 0;font-size:16px;line-height:1.55;color:var(--body);text-wrap:pretty}
+.fin-facts{display:flex;flex-wrap:wrap;gap:14px 28px;margin:26px 0 0}
+.fin-facts dt{font-size:13px;color:var(--dim)}
+.fin-facts dd{margin:2px 0 0;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.fin-board{margin-top:28px}
+
+.fin.flip{min-height:min(720px,84svh);margin-top:clamp(64px,8vw,112px);margin-bottom:clamp(48px,6vw,80px);justify-items:end}
+.flip .fin-photo{inset:0 40% 0 0;-webkit-mask-image:linear-gradient(270deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 14%,#000 70%,transparent 100%);mask-image:linear-gradient(270deg,transparent 0,#000 30%),linear-gradient(180deg,transparent 0,#000 14%,#000 70%,transparent 100%)}
+.flip .fin-photo img{object-position:42% 40%}
+.flip .fin-copy{width:min(400px,34vw)}
+
+@media (max-width:900px){
+  .fin{display:block;min-height:0}
+  .fin-photo{position:relative;inset:auto;margin-inline:calc(-1 * var(--edge));height:460px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 55%,transparent 100%)}
+  .fin-medal{left:auto;right:0;top:300px;bottom:auto;width:46vw;height:440px}
+  .fin-copy{padding-block:0 24px;margin-top:-40px;max-width:none}
+  .fin-copy h3,.fin-rank,.fin-when{max-width:52%}
+  .fin-text{margin-top:36px}
+  .flip .fin-photo{inset:auto;height:440px;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 62%,transparent 100%)}
+  .fin.flip{justify-items:normal}
+  .flip .fin-copy{width:auto}
+  .flip .fin-copy h3,.flip .fin-when{max-width:none}
+  .flip .fin-text{margin-top:16px}
+}
+.fin-link{margin:14px 0 0;font-size:15.5px}
+.fin-link a{pointer-events:auto;color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line-2)}
+.fin-link a:hover{text-decoration-color:var(--accent)}

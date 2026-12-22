@@ -1,11 +1,39 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { prefersReduced } from "@/lib/motion";
+import type { Bitface } from "@/components/site/bitface";
+import "@/app/ambient.css";
 
-/** Drifting stage light, film grain, and a soft glow that follows the pointer (and lights the hero photo on home). */
+/**
+ * The field of bits with the face in it, then drifting stage light, film grain, and a soft glow
+ * that follows the pointer (and lights the hero photo on home).
+ */
 export function Ambient() {
   const ref = useRef<HTMLDivElement>(null);
+  const field = useRef<Bitface | null>(null);
+  const pathname = usePathname();
+
+  // the renderer loads once the page is idle; without WebGL the light and grain stand alone
+  useEffect(() => {
+    let gone = false;
+    const load = () => {
+      import("@/components/site/bitface")
+        .then(({ createBitface }) => { if (!gone && ref.current) field.current = createBitface(ref.current); })
+        .catch(() => { /* chunk failed to load: keep the plain background */ });
+    };
+    const idle = "requestIdleCallback" in window;
+    const id = idle ? window.requestIdleCallback(load, { timeout: 1500 }) : (window as Window).setTimeout(load, 300);
+    return () => {
+      gone = true;
+      if (idle) window.cancelIdleCallback(id); else clearTimeout(id);
+      field.current?.dispose();
+      field.current = null;
+    };
+  }, []);
+
+  useEffect(() => { field.current?.refresh(); }, [pathname]);
 
   useEffect(() => {
     const amb = ref.current;

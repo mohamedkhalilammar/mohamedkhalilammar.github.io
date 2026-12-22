@@ -12,7 +12,7 @@ const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"], weight: [
 const SITE_URL = "https://khalilammar.me";
 const SITE_TITLE = "Khalil Ammar";
 const SITE_DESCRIPTION =
-  "Khalil Ammar (fadigaa): reverse engineering, Android security and CTF challenge design. Projects, writeups and the challenges I built.";
+  "Khalil Ammar (fadigaa): reverse engineering, mobile security, bug bounty and CTFs with MOJO-JOJO. Projects, writeups and the challenges I built.";
 
 const PERSON_LD = JSON.stringify({
   "@context": "https://schema.org",
@@ -22,6 +22,7 @@ const PERSON_LD = JSON.stringify({
   url: SITE_URL,
   jobTitle: "Engineering student, security",
   affiliation: { "@type": "CollegeOrUniversity", name: "INSAT, National Institute of Applied Science and Technology" },
+  award: ["2nd place, Securinets International CTF Finals 2026", "3rd place, CyberMaze v6", "1st place, Cybersphere Congress Advanced CTF 2026"],
   sameAs: ["https://github.com/khalilammarr", "https://www.linkedin.com/in/khalil-ammar-00665a334/"],
 });
 

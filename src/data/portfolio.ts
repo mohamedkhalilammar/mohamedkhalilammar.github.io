@@ -31,15 +31,6 @@ export type Project = {
 
 export const profile = {
   name: "Khalil Ammar",
-  headline: "Cybersecurity Enthusiast",
-  subheadline:
-    "Engineering Student specializing in Networks and Telecommunications at INSAT.",
-  about:
-    "I’m an engineering student at INSAT specializing in Networks and Telecommunications, with a strong interest in cybersecurity. I enjoy exploring how systems work at a low level, especially through reverse engineering, binary analysis, and Android application reversing.\n\nOutside of my studies, I regularly take part in CTF competitions, work on personal projects, and occasionally create challenges of my own. These experiences have helped me develop practical skills in areas like Android security, exploitation, and debugging.\n\nI’m currently working on improving my skills in system and web penetration testing through hands-on labs on dedicated learning platforms. My goal is to build a solid understanding of systems and security, and to create tools and solutions that are both useful and reliable.\n\nIn parallel, I’ve been diving deeper into the effective use of AI—focusing on prompt engineering, workflow optimization, and the integration of tools such as MCP servers—to better understand how to systematically leverage AI as a practical, reliable component within technical and security-focused workflows. I am currently exploring the intersection of AI agents and offensive security automation.",
-  cta: {
-    primary: "Explore Projects",
-    secondary: "Contact",
-  },
   socials: {
     github: "https://github.com/khalilammarr",
     linkedin: "https://www.linkedin.com/in/khalil-ammar-00665a334/",
@@ -265,14 +256,27 @@ export const projects: Project[] = [
 ];
 
 /** Live Trace home: sections after the hero. */
-export const heroPhotos = [
-  { src: "/media/site/bg-prize.webp", alt: "Khalil holding competition prizes at a cybersecurity event, wearing an event lanyard", width: 1600, height: 1173, position: "58% 30%" },
-  { src: "/media/site/bg-finals.webp", alt: "Khalil and his team working at their laptops during a CTF finals night", width: 1600, height: 900, position: "100% 50%" },
-  { src: "/media/site/bg-cybersphere.webp", alt: "Khalil and three teammates on stage at Cybersphere Congress 7.0 holding the first-place cheque", width: 1600, height: 1200, position: "50% 45%" },
+export type HeroPhoto = {
+  src: string; alt: string; width: number; height: number;
+  /** object-position; the depth renderer uses the same crop */
+  position: string;
+  /** depth map from scripts/make-depth.py, and the depth (0 far, 1 near) that holds still: the faces */
+  depth: string; focus: number;
+  /** how far the camera moves, 0 to 1: lower where straight lines sit right behind someone */
+  travel: number;
+  /** brightness, so a dim photo sits level with the others */
+  light: number;
+};
+
+export const heroPhotos: HeroPhoto[] = [
+  { src: "/media/site/bg-finals26-stage.webp", alt: "MOJO-JOJO on stage with the 10,000 TND second-place cheque, under a screen that reads Second place, MOJO-JOJO", width: 2000, height: 1445, position: "50% 57%", depth: "/media/site/depth/bg-finals26-stage.webp", focus: 0.59, travel: 0.8, light: 0.98 },
+  { src: "/media/site/bg-finals26-seats.webp", alt: "MOJO-JOJO in the red auditorium seats at the Securinets finals, laptops open, with the Tunisian flag spread over the row in front", width: 1898, height: 1424, position: "37% 85%", depth: "/media/site/depth/bg-finals26-seats.webp", focus: 0.38, travel: 1, light: 1.06 },
+  { src: "/media/site/bg-prize.webp", alt: "Khalil holding competition prizes at a cybersecurity event, wearing an event lanyard", width: 1600, height: 1173, position: "58% 30%", depth: "/media/site/depth/bg-prize.webp", focus: 0.64, travel: 0.45, light: 1.32 },
+  { src: "/media/site/bg-cybersphere.webp", alt: "Khalil and three teammates on stage at Cybersphere Congress 7.0 holding the first-place cheque", width: 1600, height: 1200, position: "50% 62%", depth: "/media/site/depth/bg-cybersphere.webp", focus: 0.59, travel: 1, light: 1.04 },
 ];
 
 export const heroIntro =
-  "Cybersecurity enthusiast and engineering student at INSAT, Tunis. I like finding out how systems really work, and then how they break: reverse engineering, web and mobile apps, networks, and the detections that are supposed to catch it all.";
+  "Engineering student at INSAT, in Tunis. I take software apart: Android and iOS apps, stripped binaries, web APIs. I play CTFs with MOJO-JOJO, write challenges for Securinets, and hunt bugs on Intigriti and Bugcrowd.";
 
 export const pathIntro =
   "I study networks and telecommunications at INSAT, in Tunis. At Securinets INSAT I'm on the technical team and work as an instructor, helping first-year students who are just getting into cybersecurity through workshops and challenges. I play CTFs with MOJO-JOJO as fadigaa.";
@@ -306,14 +310,52 @@ export const interests = [
 
 export type RecordEntry = { rank: string; sup?: string; small?: string; label: string; title: string; text: string; link?: { href: string; label: string } };
 
+/** Bug bounty. Say only what the platforms' own mail supports, and never describe a finding a vendor has not cleared. */
+export const bounty = {
+  intro: "I've been hunting on Intigriti and Bugcrowd as f3d1gaa since June 2026.",
+  method: "To test access control I send the same request as four different callers and compare the answers. Turn the server's checks on and off to see what comes back.",
+  areas: [
+    { title: "Web and mobile APIs", text: "Access control and business logic, from recon to a working proof of concept." },
+    { title: "Native code", text: "Media decoders and TrustZone firmware, with custom fuzzing harnesses and root-cause analysis." },
+  ],
+  reads: [
+    { id: "intigriti-1126-super-fast-server", label: "Intigriti November challenge: Super Fast Server" },
+    { id: "intigriti-1026-midnight-collection", label: "Intigriti October challenge: The Midnight Collection" },
+  ],
+  disclosure: "Those are public challenges. Findings in real products stay private until the fix is out and the program agrees in writing, and even then the company will read",
+};
+
+/** The two results that lead the Record section, each with its own photo. Scoreboard rows live in src/data/finals.ts. */
+export const finalsResult = {
+  rank: "2", sup: "nd",
+  title: "Securinets International CTF Finals",
+  when: "20 December 2026, Tunis",
+  text: "Twenty teams on site, and MOJO-JOJO finished between ASIS from Iran and MEPhI CTF from Russia. We solved eight challenges, the same number as the winners, and took three first bloods.",
+  photo: { src: "/media/site/finals26-podium.webp", alt: "Four MOJO-JOJO players on stage wearing medals and holding the 10,000 TND second-place cheque", width: 1400, height: 1500 },
+  facts: [
+    { k: "Score", v: "1,995" },
+    { k: "Solves", v: "8" },
+    { k: "First bloods", v: "3" },
+  ],
+};
+
+export const cybermazeResult = {
+  rank: "3", sup: "rd",
+  title: "CyberMaze v6",
+  when: "28 November 2026",
+  text: "Third with MOJO-JOJO.",
+  link: { href: "/writeups/cybermaze-red-dead-dot", label: "Read the Red Dead Dot writeup" },
+  photo: { src: "/media/site/cybermaze.webp", alt: "Seven players under the CyberMaze banner, holding the third-place cheque made out to MOJO-JOJO and the first-place cheque made out to FL1TZ", width: 1500, height: 1200 },
+};
+
 export const record: RecordEntry[] = [
   { rank: "1", sup: "st", label: "1st", title: "Cybersphere Congress Advanced CTF", text: "Securinets INSAT, April 2026, with AI use restricted. Prizes: two .xyz domains, an INE premium voucher, a Root-Me career path and Root-Me gift cards." },
   { rank: "1", sup: "st", label: "1st", title: "CyberCamp Bootcamp & Competition", text: "Mobile penetration testing track." },
-  { rank: "7", small: "Top", label: "Top 7", title: "Securinets International Finals", text: "Worldwide." },
+  { rank: "7", sup: "th", label: "7th", title: "Securinets International Finals", text: "The 2025 edition." },
   { rank: "Final", small: "Qualified", label: "Finalist", title: "Zodiac CTF Finals", text: "Qualified for the on-site finals in India." },
   { rank: "2", sup: "nd", label: "2nd", title: "DarkNets CTF 3.0", text: "Played mostly reverse engineering, plus web, pwn and crypto." },
   { rank: "4", small: "Top", label: "Top 4", title: "Securinets CTF Qualifiers", text: "Africa." },
-  { rank: "5", sup: "th", label: "5th", title: "CSAW Dubai Qualifiers", text: "Qualifying round." },
+  { rank: "5", small: "Top", label: "Top 5", title: "CSAW CTF Qualifiers", text: "MENA region, 2026." },
   { rank: "8", small: "Top", label: "Top 8", title: "Cybears Algeria Qualifiers", text: "Global." },
   { rank: "4", sup: "th", small: "Of 54", label: "4th of 54 teams", title: "Hack For Good Hackathon", text: "Built Haniny, an AI driver monitoring system, and pitched it to over 500 people.", link: { href: "/project/haniny-ai-driver-assistant", label: "Haniny project" } },
   { rank: "1%", small: "Top", label: "Top 1 percent", title: "TryHackMe", text: "Pentesting and SOC learning paths." },
@@ -340,9 +382,15 @@ export type DeckCover =
   | { kind: "term"; html: string };
 
 export const featuredWriting: { id: string; glyph: string; kicker: string; title?: string; blurb?: string; cover: DeckCover }[] = [
+  { id: "intigriti-1126-super-fast-server", glyph: "chip", kicker: "Intigriti · protocol · RE",
+    blurb: "The server checks an RSA signature over one block of data and then runs another one.",
+    cover: { kind: "term", html: 'CODE <i>0</i><br>DATA <i>396</i> &nbsp;signed<br>DATA <em>820</em> &nbsp;<em>executed</em>' } },
   { id: "intigriti-1026-midnight-collection", glyph: "bag", kicker: "Intigriti · web · business logic",
     blurb: "A Halloween candy shop sells one €666 box and hands you €66 of credit. Two coupons stack to 50%, until the duplicate-use guard turns out to only check the coupon you added last.",
     cover: { kind: "shot", src: "/media/site/post-midnight.webp", alt: "The Halloween Store challenge homepage, showing a bowl of candy and the line A little magic, a lot of sugar", width: 1600, height: 751 } },
+  { id: "cybermaze-red-dead-dot", glyph: "chip", kicker: "CyberMaze v6 · .NET · RE",
+    blurb: "ILSpy won't even open the file. Under the obfuscation, the program decrypts the flag just to compare it with what you typed.",
+    cover: { kind: "term", html: 'BadImageFormatException<br><i>Illegal tables in compressed</i><br><i>metadata stream:</i> <em>0x1E 0x1F</em>' } },
   { id: "backdrop-securinets-quals", glyph: "phone", kicker: "Securinets Quals · mobile · RE",
     cover: { kind: "phone", src: "/media/site/post-backdrop.webp", width: 1080, height: 1920 } },
   { id: "securinets-friendly-ctf-2026", glyph: "flag", kicker: "Authored · 26 challenges", title: "Friendly CTF 2026: the challenges I built",
@@ -351,12 +399,6 @@ export const featuredWriting: { id: string; glyph: string; kicker: string; title
   { id: "csaw-four-minutes-thirty-two-seconds", glyph: "clock", kicker: "Reflections · AI",
     blurb: "We cleared an entire CSAW wave in 4 minutes and 32 seconds, using AI agents ourselves, and it left me questioning what online CTFs measure.",
     cover: { kind: "big", text: "4:32", caption: "one CSAW wave, start to finish" } },
-  { id: "friendly-ctf-doorman", glyph: "door", kicker: "Friendly CTF · reverse engineering",
-    blurb: "The badge code is stored scrambled so strings finds nothing, but the check uses strcmp, and ltrace prints both sides of it.",
-    cover: { kind: "term", html: '<i>$</i> ltrace ./doorman<br>badge code: hello<br><em>strcmp("hello", "SHIFT-<s>XXXX</s>-NIGHT")</em> = 21' } },
-  { id: "friendly-ctf-dor", glyph: "card", kicker: "Friendly CTF · mobile · web",
-    blurb: "The profile endpoint takes any valid token and returns whichever account id you ask for.",
-    cover: { kind: "term", html: "GET /profile/<em>6</em> <i>&rarr; 200</i> your record<br>GET /profile/<em>4</em> <i>&rarr; 200</i> someone else&rsquo;s" } },
 ];
 
 export const contactLead = "Open to security internships, CTF collaboration, and network engineering opportunities.";
