@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cybermazeResult, finalsResult, record, recordPhotos } from "@/data/portfolio";
 import { SectionHead } from "@/components/site/section-head";
 import { Medal } from "@/components/stage/medal";
-import { Standings } from "@/components/stage/standings";
+import { BoardToggle } from "@/components/site/board-toggle";
 import "@/app/record.css";
 
 type Photo = { src: string; alt: string; width: number; height: number };
@@ -38,7 +38,7 @@ export function RecordList() {
           </dl>
         </div>
       </article>
-      <Standings className="fin-board" />
+      <BoardToggle />
 
       <article className="fin flip" aria-labelledby="cmz-h">
         <ResultPhoto photo={c.photo} />

@@ -371,6 +371,7 @@ export const recordPhotos = [
   { src: "/media/site/cybersphere.webp", alt: "Four teammates on stage at Cybersphere Congress 7.0 holding an oversized prize cheque", width: 960, height: 720, caption: "Cybersphere Congress 7.0" },
   { src: "/media/site/cybercamp.webp", alt: "Four teammates holding CyberCamp prize boards", width: 480, height: 320, caption: "CyberCamp" },
   { src: "/media/site/duo.webp", alt: "Khalil and a teammate working at their laptops during the Securinets finals", width: 567, height: 423, caption: "Securinets International Finals" },
+  { src: "/media/site/cybermaze-team.webp", alt: "Seven people at CyberMaze v6, the two in the middle holding the third-place cheque made out to MOJO-JOJO", width: 960, height: 540, caption: "CyberMaze v6" },
 ];
 
 export const credentials = [
