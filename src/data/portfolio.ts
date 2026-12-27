@@ -276,7 +276,7 @@ export const heroPhotos: HeroPhoto[] = [
 ];
 
 export const heroIntro =
-  "Engineering student at INSAT, in Tunis. I take software apart: Android and iOS apps, stripped binaries, web APIs. I play CTFs with MOJO-JOJO, write challenges for Securinets, and hunt bugs on Intigriti and Bugcrowd.";
+  "Cybersecurity enthusiast, builder and engineering student at INSAT, Tunis. I like finding out how systems really work, and then how they break: reverse engineering, web and mobile apps, networks, and the detections that are supposed to catch it all. The rest of the time I'm building: AI tools, security labs, CTF challenges and hackathon prototypes.";
 
 export const pathIntro =
   "I study networks and telecommunications at INSAT, in Tunis. At Securinets INSAT I'm on the technical team and work as an instructor, helping first-year students who are just getting into cybersecurity through workshops and challenges. I play CTFs with MOJO-JOJO as fadigaa.";
