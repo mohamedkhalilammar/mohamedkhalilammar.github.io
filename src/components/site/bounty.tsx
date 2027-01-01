@@ -10,7 +10,7 @@ export function Bounty({ postIds }: { postIds: Set<string> }) {
   const reads = bounty.reads.filter((r) => postIds.has(r.id));
   return (
     <section className="region" id="bounty" aria-labelledby="bounty-h">
-      <SectionHead region="bounty" id="bounty-h" title="Bounty" />
+      <SectionHead region="bounty" name="bug-hunting" id="bounty-h" title="Bug hunting" lede="How I look for security bugs in real products, and what I can share about it." />
       <div className="rv bn">
         <div data-r>
           <FourCallers method={bounty.method} invoice={<PixelIcon id="_b-doc" />}

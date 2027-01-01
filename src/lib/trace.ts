@@ -7,7 +7,7 @@ export const SECTIONS = [
   { id: "entry", label: "Entry" },
   { id: "path", label: "Path" },
   { id: "record", label: "Record" },
-  { id: "bounty", label: "Bounty" },
+  { id: "bounty", label: "Bug hunting" },
   { id: "work", label: "Work" },
   { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },

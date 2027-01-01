@@ -14,7 +14,6 @@ type Props = {
 
 const subscribeMotion = (cb: () => void) => { window.addEventListener(MOTION_EVENT, cb); return () => window.removeEventListener(MOTION_EVENT, cb); };
 const motionOn = () => !document.documentElement.classList.contains("still");
-const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 export function SiteBar({ isHome = false, active = "entry", symbol }: Props) {
   const [current, setCurrent] = useState<SectionId>(active);
@@ -113,7 +112,7 @@ export function SiteBar({ isHome = false, active = "entry", symbol }: Props) {
             <button className="toggle" type="button" aria-pressed={motion} onClick={toggle}>{label}</button>
           </div>
           <button className="menu-btn" type="button" aria-expanded={menuOpen} aria-controls="sheet" onClick={() => setMenuOpen((o) => !o)}>
-            <span className="n">{String(idx + 1).padStart(2, "0")}</span><span>{cap(current)}</span><span className="burger" aria-hidden="true" /><span className="sr">Menu</span>
+            <span className="n">{String(idx + 1).padStart(2, "0")}</span><span>{SECTIONS[idx]?.label}</span><span className="burger" aria-hidden="true" /><span className="sr">Menu</span>
           </button>
         </div>
         <i className="bar-prog" aria-hidden="true" />

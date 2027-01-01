@@ -38,11 +38,11 @@ export default function Home() {
         <RecordList />
         <Bounty postIds={new Set(posts.map((p) => p.id))} />
         <section className="region" id="work" aria-labelledby="work-h">
-          <SectionHead region="work" id="work-h" title="Work" />
+          <SectionHead region="work" id="work-h" title="Work" lede="Tools, labs and CTF challenges I built, alone or with a team." />
           <div className="rv"><WorkBoard projects={work} /></div>
         </section>
         <section className="region" id="writing" aria-labelledby="writing-h">
-          <SectionHead region="writing" id="writing-h" title="Writing" lede="Writeups for challenges I solved and challenges I built, plus the odd reflection." />
+          <SectionHead region="writing" id="writing-h" title="Writing" lede="How I solved CTF challenges, how I made my own, and a few thoughts along the way." />
           <div className="rv">
             <WritingDeck cards={cards} total={articles.length} groups={POST_GROUPS.map((g) => ({ name: g, count: counts[g] }))} />
           </div>
