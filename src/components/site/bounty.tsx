@@ -2,31 +2,36 @@ import Link from "next/link";
 import { bounty } from "@/data/portfolio";
 import { SectionHead } from "@/components/site/section-head";
 import { FourCallers } from "@/components/site/four-callers";
+import { PixelIcon } from "@/components/site/pixel-icon";
 import "@/app/bounty.css";
 
-/** Bounty: what the work is, the access-control test as something you can poke, and what can be read today. */
+/** Bounty: the access-control test as a scene you can play with, then what the work covers and what can be read today. */
 export function Bounty({ postIds }: { postIds: Set<string> }) {
   const reads = bounty.reads.filter((r) => postIds.has(r.id));
   return (
     <section className="region" id="bounty" aria-labelledby="bounty-h">
       <SectionHead region="bounty" id="bounty-h" title="Bounty" />
-      <div className="say-text rv"><p data-r>{bounty.intro}</p></div>
-      <div className="bn">
-        <div className="bn-test rv">
-          <h3 data-r>One request, four callers</h3>
-          <p className="bn-lede" data-r>{bounty.method}</p>
-          <div data-r><FourCallers /></div>
+      <div className="rv bn">
+        <div data-r>
+          <FourCallers method={bounty.method} invoice={<PixelIcon id="_b-doc" />}
+            sprites={{ ghost: <PixelIcon id="_b-ghost" />, fake: <PixelIcon id="_b-fake" />, customer: <PixelIcon id="_b-customer" />, owner: <PixelIcon id="_b-owner" /> }} />
         </div>
-        <div className="bn-side rv">
-          <ul className="bn-areas">
-            {bounty.areas.map((a) => <li key={a.title} data-r><h3>{a.title}</h3><p>{a.text}</p></li>)}
-          </ul>
-          <div className="bn-read" data-r>
-            <h3>To read</h3>
-            <ul>{reads.map((r) => <li key={r.id}><Link href={"/writeups/" + r.id}>{r.label}</Link></li>)}</ul>
-            <p>{bounty.disclosure} <span className="sr">redacted</span><span className="redact" aria-hidden="true">XXXXXXXXXX</span>.</p>
-          </div>
-        </div>
+        <ul className="bb bn-tiles">
+          {bounty.areas.map((a) => (
+            <li className="bb-item bb-tile bb-2" key={a.title} data-r>
+              <div className="bb-icon"><PixelIcon id={a.icon} /></div>
+              <div className="bb-text"><h3>{a.title}</h3><p>{a.text}</p></div>
+            </li>
+          ))}
+          <li className="bb-item bb-tile bb-2" data-r>
+            <div className="bb-icon"><PixelIcon id="_b-redacted" /></div>
+            <div className="bb-text">
+              <h3>Reports</h3>
+              <p>{bounty.disclosure} <span className="sr">redacted</span><span className="redact" aria-hidden="true">XXXXXXXXXX</span>.</p>
+              <p className="bn-read">Public challenges: {reads.map((r, i) => <span key={r.id}>{i > 0 && ", "}<Link href={"/writeups/" + r.id}>{r.label}</Link></span>)}</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
   );

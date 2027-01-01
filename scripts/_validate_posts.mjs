@@ -59,7 +59,7 @@ for (const file of files) {
   seen.set(data.id, file);
 
   // Referenced local images must exist, or the article renders a broken image.
-  for (const [, src] of content.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)\)/g)) {
+  for (const [, src] of content.matchAll(/!\[[^\]]*\]\((\/[^)\s]+)(?:\s+"[^"]*")?\)/g)) {
     if (!fs.existsSync(path.join(MEDIA, src))) fail(`missing image ${src}`);
   }
 

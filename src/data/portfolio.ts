@@ -318,17 +318,16 @@ export type RecordEntry = { rank: string; sup?: string; small?: string; label: s
 
 /** Bug bounty. Say only what the platforms' own mail supports, and never describe a finding a vendor has not cleared. */
 export const bounty = {
-  intro: "I've been hunting on Intigriti and Bugcrowd as f3d1gaa since June 2026.",
-  method: "To test access control I send the same request as four different callers and compare the answers. Turn the server's checks on and off to see what comes back.",
+  method: "To test access control I send the same request as four different callers and compare the answers. Click a check to turn it off and see who gets in.",
   areas: [
-    { title: "Web and mobile APIs", text: "Access control and business logic, from recon to a working proof of concept." },
-    { title: "Native code", text: "Media decoders and TrustZone firmware, with custom fuzzing harnesses and root-cause analysis." },
+    { icon: "_b-web", title: "Web and mobile APIs", text: "Access control and business logic, from recon to a working proof of concept." },
+    { icon: "_chip", title: "Native code", text: "Media decoders and TrustZone firmware, with custom fuzzing harnesses and root-cause analysis." },
   ],
   reads: [
-    { id: "intigriti-1126-super-fast-server", label: "Intigriti November challenge: Super Fast Server" },
-    { id: "intigriti-1026-midnight-collection", label: "Intigriti October challenge: The Midnight Collection" },
+    { id: "intigriti-1126-super-fast-server", label: "Super Fast Server" },
+    { id: "intigriti-1026-midnight-collection", label: "The Midnight Collection" },
   ],
-  disclosure: "Those are public challenges. Findings in real products stay private until the fix is out and the program agrees in writing, and even then the company will read",
+  disclosure: "Findings in real products stay private until the fix is out and the program agrees in writing, and even then the company will read",
 };
 
 /** The two results that lead the Record section, each with its own photo. Scoreboard rows live in src/data/finals.ts. */
@@ -385,19 +384,21 @@ export const credentials = [
 export type DeckCover =
   | { kind: "shot"; src: string; alt: string; width: number; height: number }
   | { kind: "phone"; src: string; width: number; height: number }
-  | { kind: "big"; text: string; caption: string }
-  | { kind: "term"; html: string };
+  | { kind: "logo"; src: string }
+  | { kind: "pixel" };
 
 export const featuredWriting: { id: string; glyph: string; kicker: string; title?: string; blurb?: string; cover: DeckCover }[] = [
+  { id: "0xv01d-ctf-qualifiers-2026", glyph: "flag", kicker: "0xV01D Quals · RE · malware · OSINT · AI",
+    cover: { kind: "logo", src: "/media/0xv01d-2026/logo.webp" } },
   { id: "intigriti-1126-super-fast-server", glyph: "chip", kicker: "Intigriti · protocol · RE",
     blurb: "The server checks an RSA signature over one block of data and then runs another one.",
-    cover: { kind: "term", html: 'CODE <i>0</i><br>DATA <i>396</i> &nbsp;signed<br>DATA <em>820</em> &nbsp;<em>executed</em>' } },
+    cover: { kind: "pixel" } },
   { id: "intigriti-1026-midnight-collection", glyph: "bag", kicker: "Intigriti · web · business logic",
     blurb: "A Halloween candy shop sells one €666 box and hands you €66 of credit. Two coupons stack to 50%, until the duplicate-use guard turns out to only check the coupon you added last.",
     cover: { kind: "shot", src: "/media/site/post-midnight.webp", alt: "The Halloween Store challenge homepage, showing a bowl of candy and the line A little magic, a lot of sugar", width: 1600, height: 751 } },
   { id: "cybermaze-red-dead-dot", glyph: "chip", kicker: "CyberMaze v6 · .NET · RE",
     blurb: "ILSpy won't even open the file. Under the obfuscation, the program decrypts the flag just to compare it with what you typed.",
-    cover: { kind: "term", html: 'BadImageFormatException<br><i>Illegal tables in compressed</i><br><i>metadata stream:</i> <em>0x1E 0x1F</em>' } },
+    cover: { kind: "pixel" } },
   { id: "backdrop-securinets-quals", glyph: "phone", kicker: "Securinets Quals · mobile · RE",
     cover: { kind: "phone", src: "/media/site/post-backdrop.webp", width: 1080, height: 1920 } },
   { id: "securinets-friendly-ctf-2026", glyph: "flag", kicker: "Authored · 26 challenges", title: "Friendly CTF 2026: the challenges I built",
@@ -405,7 +406,7 @@ export const featuredWriting: { id: string; glyph: string; kicker: string; title
     cover: { kind: "phone", src: "/media/site/post-friendly.webp", width: 788, height: 1400 } },
   { id: "csaw-four-minutes-thirty-two-seconds", glyph: "clock", kicker: "Reflections · AI",
     blurb: "We cleared an entire CSAW wave in 4 minutes and 32 seconds, using AI agents ourselves, and it left me questioning what online CTFs measure.",
-    cover: { kind: "big", text: "4:32", caption: "one CSAW wave, start to finish" } },
+    cover: { kind: "pixel" } },
 ];
 
 export const contactLead = "Open to security internships, CTF collaboration, and network engineering opportunities.";

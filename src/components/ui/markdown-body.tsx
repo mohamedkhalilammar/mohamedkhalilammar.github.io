@@ -4,12 +4,14 @@ import rehypeHighlight from "rehype-highlight";
 import type { Components } from "react-markdown";
 import { CodeBlock } from "@/components/ui/code-block";
 import type { Element, ElementContent } from "hast";
-import { ArticleGallery, type ArticleImage } from "@/components/ui/article-gallery";
+import { ArticleGallery } from "@/components/ui/article-gallery";
+import { ChallengeCard } from "@/components/ui/challenge-card";
+import { CaseFile, type CaseImage } from "@/components/ui/case-file";
 
-function collectImages(node: Element | ElementContent): ArticleImage[] {
+function collectImages(node: Element | ElementContent): CaseImage[] {
   if (node.type !== "element") return [];
   if (node.tagName === "img" && typeof node.properties.src === "string") {
-    return [{ src: node.properties.src, alt: String(node.properties.alt ?? "") }];
+    return [{ src: node.properties.src, alt: String(node.properties.alt ?? ""), view: node.properties.title ? String(node.properties.title) : undefined }];
   }
   return node.children.flatMap(collectImages);
 }
@@ -36,9 +38,14 @@ export function articleHeadings(content: string) {
   });
 }
 
+/** Images titled "puzzle" and "solved" become a switchable case file; anything else is a plain gallery. */
+function Shots({ images }: { images: CaseImage[] }) {
+  return images.some((image) => image.view === "solved") ? <CaseFile images={images} /> : <ArticleGallery images={images} />;
+}
+
 const components: Components = {
   p: ({ node, ...props }) => node && node.children.every(onlyImages) && collectImages(node).length
-    ? <ArticleGallery images={collectImages(node)} /> : <p {...props} />,
+    ? <Shots images={collectImages(node)} /> : <p {...props} />,
   h1: ({ node, ...props }) => <h2 id={"section-" + node?.position?.start.line} {...props} />,
   h2: ({ node, ...props }) => <h2 id={"section-" + node?.position?.start.line} {...props} />,
   h3: ({ node, ...props }) => <h3 id={"section-" + node?.position?.start.line} {...props} />,
@@ -56,6 +63,9 @@ const components: Components = {
     const language = Array.isArray(classes)
       ? String(classes.find((name) => String(name).startsWith("language-")) ?? "").replace(/^language-/, "")
       : "";
+    if (language === "challenge" && code?.type === "element") {
+      return <ChallengeCard source={code.children.map((c) => (c.type === "text" ? c.value : "")).join("")} />;
+    }
     return <CodeBlock language={language}>{children}</CodeBlock>;
   },
   code: ({ node: _node, ...props }) => <code {...props} />,

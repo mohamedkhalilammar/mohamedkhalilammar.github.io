@@ -404,14 +404,6 @@ body{background:var(--ground)}
 .dk-cover.dk-phone{background:radial-gradient(120% 90% at 50% 110%,rgba(214,112,44,.26),transparent 60%),var(--hover)}
 .dk-cover.dk-phone img{position:absolute;left:50%;top:14%;width:38%;height:auto;aspect-ratio:9 / 16;transform:translateX(-50%);border-radius:14px;box-shadow:0 0 0 5px #0A0807,0 0 0 6px var(--line-2),0 24px 60px rgba(0,0,0,.55)}
 .dk-card:hover .dk-cover.dk-phone img{transform:translateX(-50%) translateY(-10px)}
-.dk-cover.dk-type{display:flex;flex-direction:column;justify-content:center;padding:28px 30px;background:radial-gradient(90% 120% at 100% 0,rgba(214,112,44,.14),transparent 60%),var(--hover)}
-.dk-cover.dk-big b{font:700 clamp(84px,9vw,132px)/.9 var(--f-display);letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums;transition:letter-spacing .6s var(--ease)}
-.dk-card:hover .dk-cover.dk-big b{letter-spacing:-.02em}
-.dk-cover.dk-big span{margin-top:14px;font:400 13px/1.3 var(--f-mono);color:var(--dim)}
-.dk-cover.dk-term code{font:400 clamp(12px,1.1vw,15px)/1.9 var(--f-mono);color:var(--body);white-space:nowrap}
-.dk-cover.dk-term i{font-style:normal;color:var(--dim)}
-.dk-cover.dk-term em{font-style:normal;color:var(--ink)}
-.dk-cover.dk-term s{text-decoration:none;background:var(--ink);color:var(--ink);padding:0 2px}
 .dk-body{display:flex;flex-direction:column;gap:12px;padding:22px 24px 22px;flex:1}
 .dk-card .ico{width:26px;height:26px}
 .dk-card .k{font-family:var(--f-body);font-size:13.5px;font-weight:500;color:var(--kick);margin:0}

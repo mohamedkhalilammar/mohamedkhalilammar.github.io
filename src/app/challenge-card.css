@@ -1,0 +1,12 @@
+/* Challenge description, in the colours of the CTF platform so it never reads as the writeup's own text. */
+.cc{margin:0 0 2em;padding:clamp(20px,3vw,30px);background:#171D26;border:1px solid #2B333F;border-left:4px solid #5B9DF9;border-radius:6px;color:#D5DBE3;font-size:16px;line-height:1.6}
+.article-prose .cc p{margin:0;color:inherit;font-size:inherit}
+.article-prose .cc .cc-t{color:#fff;font-size:22px;font-weight:600;line-height:1.25}
+.article-prose .cc .cc-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:12px;font-size:14px;color:#9AA5B4}
+.cc-m span{padding:3px 10px;border-radius:4px;background:#1F5FC9;color:#fff;font-weight:500}
+.article-prose .cc .cc-s{margin-top:8px;font-size:14px;color:#9AA5B4}
+.cc-b{display:grid;gap:12px;margin-top:18px;padding-top:18px;border-top:1px solid #2B333F;overflow-wrap:anywhere}
+.article-prose .cc code{background:#0F141B;color:#9CC4FF}
+.article-prose .cc .cc-d{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:18px;padding:10px 14px;background:#0F141B;border-radius:4px;font-size:14px;overflow-wrap:anywhere}
+.cc-d span{color:#9AA5B4}
+.article-prose .cc a{color:#7DB2FF}

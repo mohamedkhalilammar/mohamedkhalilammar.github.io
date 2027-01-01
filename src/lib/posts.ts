@@ -32,6 +32,8 @@ export type PostMeta = {
   summary: string;
   competition?: string;
   competitionLogo?: string;
+  /** Flag of the host country, shown behind the logo on hub and track pages. */
+  competitionFlag?: string;
   tags: string[];
   cover?: string;
   flag?: string;
@@ -48,7 +50,17 @@ export type PostMeta = {
   platform?: string;
   status?: string;
   bounty?: string;
+  /**
+   * A CTF with its own hub: the hub links to track (category) pages, and each
+   * track lists its challenges in `order`. All four fields are optional.
+   */
+  series?: string;
+  seriesRole?: SeriesRole;
+  track?: string;
+  order?: number;
 };
+
+export type SeriesRole = "hub" | "track" | "challenge";
 
 export type Post = PostMeta & { content: string };
 
@@ -205,6 +217,7 @@ function parsePost(file: string, raw: string): Post {
     summary,
     competition: data.competition ? String(data.competition).trim() : undefined,
     competitionLogo: data.competitionLogo ? String(data.competitionLogo).trim() : undefined,
+    competitionFlag: data.competitionFlag ? String(data.competitionFlag).trim() : undefined,
     tags: (data.tags ?? []).map((tag: unknown) => String(tag).trim()).filter(Boolean),
     cover: data.cover ? String(data.cover).trim() : undefined,
     flag: data.flag ? String(data.flag).trim() : undefined,
@@ -220,8 +233,21 @@ function parsePost(file: string, raw: string): Post {
     platform: isFinding ? String(data.platform).trim() : undefined,
     status: isFinding ? String(data.status).trim() : undefined,
     bounty: data.bounty ? String(data.bounty).trim() : undefined,
+    series: data.series ? String(data.series).trim() : undefined,
+    seriesRole: data.series ? parseSeriesRole(file, data.seriesRole) : undefined,
+    track: data.track ? String(data.track).trim() : undefined,
+    order: data.order !== undefined ? Number(data.order) : undefined,
     content,
   };
+}
+
+const SERIES_ROLES: readonly SeriesRole[] = ["hub", "track", "challenge"];
+
+function parseSeriesRole(file: string, value: unknown): SeriesRole {
+  if (!SERIES_ROLES.includes(value as SeriesRole)) {
+    throw new PostContentError(file, `seriesRole "${value}" is not one of ${SERIES_ROLES.join(", ")}`);
+  }
+  return value as SeriesRole;
 }
 
 let cache: Post[] | null = null;
@@ -323,6 +349,22 @@ export function getPostsByTag(slug: string): Post[] {
   return getAllPosts().filter((post) => post.tags.some((tag) => toSlug(tag) === slug));
 }
 
+export type SeriesTrack = { page: Post; posts: Post[] };
+export type Series = { hub?: Post; tracks: SeriesTrack[] };
+
+/** A CTF's hub and its tracks, each track with its challenges in order. */
+export function getSeries(id: string): Series {
+  const posts = getAllPosts().filter((post) => post.series === id);
+  const byOrder = (a: Post, b: Post) => (a.order ?? 0) - (b.order ?? 0);
+  return {
+    hub: posts.find((post) => post.seriesRole === "hub"),
+    tracks: posts.filter((post) => post.seriesRole === "track").sort(byOrder).map((page) => ({
+      page,
+      posts: posts.filter((post) => post.seriesRole === "challenge" && post.track === page.track).sort(byOrder),
+    })),
+  };
+}
+
 export type ArchiveYear = { year: string; posts: PostMeta[] };
 
 /** Posts grouped by year, newest year first. */
@@ -344,12 +386,25 @@ export function getArchiveByYear(): ArchiveYear[] {
 export const POST_GROUPS = ["CTF writeups", "Challenges I built", "Engineering", "Opinions", "Bug bounty"] as const;
 export type PostGroup = (typeof POST_GROUPS)[number];
 
+const FRIENDLY_CTF_INDEX = "securinets-friendly-ctf-2026";
+
 export function postGroup(post: Pick<PostMeta, "id" | "category">): PostGroup {
   if (post.category === BUG_BOUNTY_CATEGORY) return "Bug bounty";
   if (post.category === "Engineering") return "Engineering";
   if (post.category === "Reflections") return "Opinions";
-  if (post.id.startsWith("friendly-ctf-") || post.id === "securinets-friendly-ctf-2026") return "Challenges I built";
+  if (post.id.startsWith("friendly-ctf-") || post.id === FRIENDLY_CTF_INDEX) return "Challenges I built";
   return "CTF writeups";
+}
+
+/** The CTF page a post is reached from, or undefined for a post that stands on its own. */
+export function parentId(post: Pick<PostMeta, "id" | "series" | "seriesRole">): string | undefined {
+  if (post.series) return post.seriesRole === "hub" ? undefined : getSeries(post.series).hub?.id;
+  return post.id.startsWith("friendly-ctf-") ? FRIENDLY_CTF_INDEX : undefined;
+}
+
+/** Everything there is to read, without the pages that only list other posts. */
+export function getArticles(): PostMeta[] {
+  return getPostCards().filter((p) => p.seriesRole !== "hub" && p.seriesRole !== "track" && p.id !== FRIENDLY_CTF_INDEX);
 }
 
 export function groupCounts(posts: Pick<PostMeta, "id" | "category">[]): Record<PostGroup, number> {

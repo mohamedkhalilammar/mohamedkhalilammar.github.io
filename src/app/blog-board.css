@@ -1,0 +1,93 @@
+/* Blog board: a full-width banner per CTF, a tile with its own pixel icon per single post.
+   Titles are in Geist Pixel, and corners are cut in 4px steps to match. */
+.bb-page,.bb-steps{--step:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+.bb-page .h2{font-family:var(--f-pixel),var(--f-display);font-weight:400;letter-spacing:-.03em}
+.bb-page .bl-tabs,.bb-page .bl-grep,.bb-page .bl-tabs button{border-radius:0;clip-path:var(--step)}
+.bb-page .bl-tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.bb-page .bl-tabs button[aria-selected="true"] span{color:inherit}
+.bb-page .bl-tabs button:focus-visible{outline-offset:-5px}
+.bb-page .bl-grep:focus-within{box-shadow:none;background:var(--hover)}
+
+.bb{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.bb-item{position:relative;overflow:hidden;clip-path:var(--step);background:var(--surface);transition:background .2s}
+.bb-item:hover{background:var(--hover)}
+.bb-item :is(h2,h3){margin:0;color:var(--ink);font:400 clamp(23px,2vw,28px)/1.15 var(--f-pixel),var(--f-display);letter-spacing:-.02em;text-wrap:pretty}
+.bb-item :is(h2,h3) a{color:inherit;text-decoration:none}
+.bb-item :is(h2,h3) a::after{content:"";position:absolute;inset:0;z-index:2}
+.bb-item :is(h2,h3) a:focus-visible{outline:none}
+.bb-item :is(h2,h3) a:focus-visible::after{outline:3px solid var(--accent);outline-offset:-10px}
+.bb-item:hover :is(h2,h3){color:var(--accent)}
+.bb-item .k{margin:0;font-size:13.5px;font-weight:500;color:var(--kick)}
+.bb-s{margin:0;font-size:15px;line-height:1.5}
+
+/* ---------- single posts ---------- */
+.bb-tile{display:flex;flex-direction:column}
+.bb-2{grid-column:span 2}
+.bb-3{grid-column:span 3}
+.bb-4{grid-column:span 4}
+/* the dots are one icon pixel apart, so the icon sits on its own grid */
+.bb-icon{--u:7px;padding:28px 28px 22px;background:radial-gradient(circle at 50% 50%,rgba(242,201,168,.16) 1px,transparent 1.2px) 28px 28px / calc(var(--u) * 2) calc(var(--u) * 2);
+  -webkit-mask:linear-gradient(115deg,#000 35%,transparent 90%);mask:linear-gradient(115deg,#000 35%,transparent 90%)}
+.bb-icon .px{display:block;width:calc(var(--u) * 16);height:calc(var(--u) * 16)}
+.bb-item:hover .bb-icon .px{animation:bb-hop .5s steps(1) 1}
+@keyframes bb-hop{0%{transform:none}20%{transform:translateY(calc(var(--u) * -1))}40%{transform:translateY(calc(var(--u) * -2))}65%{transform:translateY(calc(var(--u) * -1))}85%{transform:none}}
+.bb-tile .bb-text{flex:1;display:flex;flex-direction:column;gap:10px;padding:0 28px 24px}
+.bb-tile .bb-s{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bb-m{display:flex;justify-content:space-between;margin:auto 0 0;padding-top:10px;color:var(--dim)}
+.bb-item:hover .go::after{transform:translateX(4px)}
+
+/* ---------- CTF banners ---------- */
+.bb-banner{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:clamp(340px,31vw,410px)}
+.bb-banner .bb-text{display:flex;flex-direction:column;gap:18px;padding:clamp(26px,3vw,42px)}
+.bb-banner :is(h2,h3){font-size:clamp(32px,4vw,56px);line-height:1.04;letter-spacing:-.035em}
+.bb-banner .bb-s{max-width:36em;font-size:16px}
+.bb-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0}
+.bb-parts{list-style:none;display:flex;flex-wrap:wrap;gap:14px 30px;margin:auto 0 0;padding:20px 0 0;border-top:1px solid var(--line-2)}
+.bb-parts li{display:grid;gap:6px;font-size:14px;line-height:1.3;color:var(--body)}
+.bb-parts b{font:400 34px/1 var(--f-pixel),var(--f-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.bb-hits{margin-top:auto;padding-top:18px;border-top:1px solid var(--line-2)}
+.bb-hits ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.bb-hits a{position:relative;z-index:3;display:block;padding:8px 14px;background:var(--ground);color:var(--ink);font-size:14px;line-height:1.3;text-decoration:none}
+.bb-hits a:hover{color:var(--accent)}
+.bb-art{position:relative;overflow:hidden;background:radial-gradient(90% 90% at 70% 100%,rgba(214,112,44,.24),transparent 65%)}
+.bb-art .se-art{position:absolute;margin:0;top:50%;right:9%;width:auto;height:84%;transform:translateY(-50%);transition:transform .9s var(--ease)}
+.bb-banner:hover .se-art{transform:translateY(-50%) scale(1.03)}
+.bb-phones{position:absolute;inset:0}
+.bb-phones img{position:absolute;left:50%;top:13%;width:min(36%,190px);height:auto;border-radius:16px;box-shadow:0 0 0 5px #0A0807,0 0 0 6px var(--line-2),0 24px 60px rgba(0,0,0,.55);transition:transform .9s var(--ease)}
+.bb-phones img:nth-child(1){transform:translateX(-112%) translateY(11%) rotate(-7deg);filter:brightness(.7)}
+.bb-phones img:nth-child(2){z-index:1;transform:translateX(-50%)}
+.bb-phones img:nth-child(3){transform:translateX(12%) translateY(11%) rotate(7deg);filter:brightness(.7)}
+.bb-banner:hover .bb-phones img:nth-child(1){transform:translateX(-120%) translateY(8%) rotate(-10deg)}
+.bb-banner:hover .bb-phones img:nth-child(2){transform:translateX(-50%) translateY(-3%)}
+.bb-banner:hover .bb-phones img:nth-child(3){transform:translateX(20%) translateY(8%) rotate(10deg)}
+
+@media (max-width:960px){
+  .bb-2,.bb-3,.bb-4{grid-column:span 3}
+  .bb-alone{grid-column:1 / -1}
+  .bb-banner{grid-template-columns:minmax(0,1fr)}
+  .bb-art{order:-1;height:280px}
+}
+@media (max-width:620px){
+  .bb{gap:12px}
+  .bb-2,.bb-3,.bb-4{grid-column:1 / -1}
+  .bb-icon{--u:6px;padding:22px 22px 18px;background-position:22px 22px}
+  .bb-tile .bb-text{padding:0 22px 20px}
+  .bb-art{height:230px}
+  .bb-parts{display:grid;grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.bb-art .se-art,.bb-phones img{transition:none}.bb-item:hover .bb-icon .px{animation:none}}
+
+/* ---------- home page: work board and drawn writing covers ---------- */
+.wb{margin-top:clamp(36px,4vw,56px)}
+.wb-full{grid-column:1 / -1}
+.wb-art{display:grid;place-items:center;padding:24px}
+.wb .bb-banner{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.wb-art svg{width:100%;height:auto}
+.wb-art .px{width:176px;height:176px}
+@media (max-width:960px){.wb .bb-banner{grid-template-columns:minmax(0,1fr)}.wb-art{height:auto}}
+.dk-cover.dk-pixel{display:grid;place-items:center;--u:clamp(8px,.8vw,11px);background:radial-gradient(circle at 50% 50%,rgba(242,201,168,.16) 1px,transparent 1.2px) 50% 50% / calc(var(--u) * 2) calc(var(--u) * 2),radial-gradient(90% 90% at 50% 110%,rgba(214,112,44,.3),transparent 65%),var(--hover)}
+.dk-pixel .px{width:calc(var(--u) * 16);height:calc(var(--u) * 16)}
+.dk-card:hover .dk-pixel .px{animation:bb-hop .5s steps(1) 1}
+.dk-cover.dk-logo{background:radial-gradient(90% 90% at 50% 110%,rgba(214,112,44,.34),transparent 65%),var(--hover)}
+.dk-cover.dk-logo img{object-fit:contain;object-position:50% 50%;padding:18px;box-sizing:border-box;filter:none}
+@media (prefers-reduced-motion:reduce){.dk-card:hover .dk-pixel .px{animation:none}}

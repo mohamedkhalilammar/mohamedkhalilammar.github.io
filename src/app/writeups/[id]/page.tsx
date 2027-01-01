@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllPosts, getPost, groupSlug, postGroup, type Post } from "@/lib/posts";
+import { getAllPosts, getPost, getSeries, groupSlug, parentId, postGroup, type Post } from "@/lib/posts";
 import { addrFor } from "@/lib/trace";
 import { MarkdownBody, articleHeadings } from "@/components/ui/markdown-body";
 import { SiteBar } from "@/components/site/site-bar";
@@ -9,8 +9,9 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { MapsLine } from "@/components/site/maps-line";
 import { ArticleToc } from "@/components/site/article-toc";
 import { FlagReveal } from "@/components/site/flag-reveal";
-import { Glyph } from "@/components/site/glyph";
-import { postGlyph } from "@/components/site/post-glyph";
+import { PixelIcon } from "@/components/site/pixel-icon";
+import { pixelFont } from "@/lib/pixel-font";
+import { SeriesLogo, SeriesTracks, TrackList } from "@/components/site/series";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -38,7 +39,7 @@ function PostCard({ post, label }: { post: Post; label: string }) {
   return (
     <Link className="ar-card" href={"/writeups/" + post.id}>
       <span className="mono dim">{label}</span>
-      <span className="kr"><Glyph name={postGlyph(group, post.tags)} /><span className="k">{group}</span></span>
+      <span className="kr"><PixelIcon id={post.id} tags={post.tags} /><span className="k">{group}</span></span>
       <span className="t">{post.title}</span>
       <span className="s">{post.summary}</span>
       <span className="go">Read</span>
@@ -51,12 +52,21 @@ export default async function WriteupPage({ params }: { params: Promise<{ id: st
   if (!post) notFound();
   const all = getAllPosts();
   const group = postGroup(post);
-  const siblings = all.filter((p) => postGroup(p) === group);
+  const series = post.series ? getSeries(post.series) : undefined;
+  const track = series?.tracks.find((t) => t.page.track === post.track);
+  const isIndex = post.seriesRole === "hub" || post.seriesRole === "track";
+  const indexCount = (track?.posts ?? series?.tracks.flatMap((t) => t.posts) ?? []).length;
+  // a post on its own sits among the other standalone posts; one inside a CTF sits among that CTF's writeups
+  const parent = getPost(parentId(post) ?? "");
+  const listed = all.filter((p) => p.seriesRole !== "track" && (!parentId(p) || parentId(p) === parent?.id));
+  // inside a CTF track, previous/next walk the track in order; the list runs last → first like the date order
+  const siblings = isIndex ? [] : track ? [...track.posts].reverse() : listed.filter((p) => postGroup(p) === group && parentId(p) === parent?.id);
+  const pagerName = track && !isIndex ? track.page.title : group.toLowerCase();
   const at = siblings.findIndex((p) => p.id === post.id);
   const newer = at > 0 ? siblings[at - 1] : undefined;
   const older = at < siblings.length - 1 ? siblings[at + 1] : undefined;
   const near = new Set([post.id, newer?.id, older?.id]);
-  const related = all.filter((p) => !near.has(p.id))
+  const related = isIndex ? [] : listed.filter((p) => !near.has(p.id) && p.id !== parent?.id && (!track || p.track !== track.page.track))
     .map((p) => ({ p, score: Number(postGroup(p) === group) * 2 + p.tags.filter((t) => post.tags.includes(t)).length }))
     .sort((a, b) => b.score - a.score).slice(0, 3).map((x) => x.p);
   const sections = [...articleHeadings(post.content), ...(post.flag ? [{ id: "recovered-flag", text: "Recovered flag" }] : [])];
@@ -64,14 +74,17 @@ export default async function WriteupPage({ params }: { params: Promise<{ id: st
   return (
     <>
       <SiteBar active="writing" symbol={"writeups/" + post.id} />
-      <main className="wrap sub" id="main-content">
+      <main className={"wrap sub " + pixelFont.variable} id="main-content">
         <article className="ar">
-          <header className="ar-head rv">
+          {isIndex && post.competitionLogo && <SeriesLogo src={post.competitionLogo} flag={post.competitionFlag} small={post.seriesRole === "track"} />}
+          <header className={"ar-head rv" + (isIndex ? " se-head" : "")}>
             <MapsLine region="writing" name={"writeups/" + post.id} at={addrFor("writing", post.id)} />
             <nav className="crumbs" aria-label="Breadcrumb" data-r>
               <Link href="/blog">Blog</Link><span aria-hidden="true">/</span><Link href={"/blog?group=" + groupSlug(group)}>{group}</Link>
+              {parent && <><span aria-hidden="true">/</span><Link href={"/writeups/" + parent.id}>{parent.competition ?? parent.title}</Link></>}
+              {track && post.seriesRole === "challenge" && <><span aria-hidden="true">/</span><Link href={"/writeups/" + track.page.id}>{track.page.title}</Link></>}
             </nav>
-            {post.competition && (
+            {post.competition && post.seriesRole !== "hub" && (
               <p className="ar-comp" data-r>
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
                 {post.competitionLogo && <img src={post.competitionLogo} alt="" width={40} height={40} />}
@@ -82,7 +95,7 @@ export default async function WriteupPage({ params }: { params: Promise<{ id: st
             <p className="ar-deck" data-r>{post.summary}</p>
             <p className="ar-meta mono" data-r>
               <span>{post.dateIsPlaceholder ? "undated" : <time dateTime={post.date}>{fmtDate(post.date)}</time>}</span>
-              <span>{post.readingMinutes} min read</span>
+              <span>{isIndex ? `${indexCount} ${indexCount === 1 ? "writeup" : "writeups"}` : `${post.readingMinutes} min read`}</span>
               {post.tags.map((t) => <span className="tag" key={t}>{t}</span>)}
             </p>
           </header>
@@ -94,7 +107,13 @@ export default async function WriteupPage({ params }: { params: Promise<{ id: st
             </div></figure>
           )}
 
-          <div className="ar-grid">
+          {isIndex ? (
+            <>
+              {post.content.trim() && <div className="ar-body se-body"><MarkdownBody>{post.content}</MarkdownBody></div>}
+              {track ? <TrackList posts={track.posts} /> : series && <SeriesTracks tracks={series.tracks} />}
+              {track && series && <SeriesTracks tracks={series.tracks.filter((t) => t !== track)} title="Other categories" compact />}
+            </>
+          ) : <div className="ar-grid">
             <aside className="ar-side"><ArticleToc sections={sections} /></aside>
             <div className="ar-body">
               {post.severity && (
@@ -108,13 +127,13 @@ export default async function WriteupPage({ params }: { params: Promise<{ id: st
               {post.githubUrl && <p className="pd-go"><a href={post.githubUrl} target="_blank" rel="noopener noreferrer">Source on GitHub</a></p>}
               <p className="ar-exit mono">[Inferior 1 exited normally] <span className="dim">· thanks for reading</span></p>
             </div>
-          </div>
+          </div>}
         </article>
 
         {(newer || older) && (
-          <nav className="ar-pager" aria-label={"More in " + group}>
-            {older ? <PostCard post={older} label={"← previous in " + group.toLowerCase()} /> : <span />}
-            {newer ? <PostCard post={newer} label={"next in " + group.toLowerCase() + " →"} /> : <span />}
+          <nav className="ar-pager" aria-label={"More in " + pagerName}>
+            {older ? <PostCard post={older} label={"← previous in " + pagerName} /> : <span />}
+            {newer ? <PostCard post={newer} label={"next in " + pagerName + " →"} /> : <span />}
           </nav>
         )}
 
