@@ -23,7 +23,7 @@ though.
 The challenges are from the 0xV01D CTF Qualifiers in Jordan. We finished 19th in the international
 division, and that was enough to secure a spot in the finals.
 
-![Final scoreboard, international division](/media/0xv01d-2026/scoreboard.webp)
+![The finalists, international division](/media/0xv01d-2026/finalists.webp)
 
 I mainly played reverse engineering, malware analysis and mobile. I also found myself playing a lot of
 OSINT and AI security, since the CTF had so many of those tasks, and they were actually interesting.
